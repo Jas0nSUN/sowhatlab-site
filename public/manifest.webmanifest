@@ -1,0 +1,17 @@
+{
+  "name": "soWHAT LAB",
+  "short_name": "soWHAT LAB",
+  "description": "Human-AI Augmentation and Training for Students",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF9EB",
+  "theme_color": "#FFC83D",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "365x245",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
