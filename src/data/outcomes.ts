@@ -14,57 +14,57 @@ export const outcomeFilters = ["All", "Course Learning", "Research", "Global", "
 
 export const outcomes: Outcome[] = [
   {
-    title: "概率论 AI 错题复盘系统",
-    track: "Course Learning",
-    description: "一个帮助学生按错因分类、生成相似题并制定复习计划的 AI 学习工作流。",
-    outputType: "Notion Knowledge Base / Prompt Template",
-    team: "Course Learning Group",
-    tags: ["课内学习", "错题复盘", "期末复习"],
-    href: "#replace-with-case-link"
-  },
-  {
-    title: "宏观经济学结构化知识地图",
-    track: "Course Learning",
-    description: "将课程大纲、课件和笔记整理为模块化知识系统，支持复习和答疑。",
-    outputType: "Knowledge Map / Study Notes",
-    team: "Course Learning Group",
-    tags: ["知识地图", "经济学", "复习系统"],
-    href: "#replace-with-case-link"
-  },
-  {
-    title: "AI in Education Research Brief",
-    track: "Research",
-    description: "关于 AI 赋能大学课程学习的研究综述与初步 proposal。",
-    outputType: "Research Brief / Proposal",
-    team: "Research Sprint",
-    tags: ["Research", "Proposal", "AI Education"],
-    href: "#replace-with-case-link"
-  },
-  {
-    title: "Global Portfolio Starter Page",
-    track: "Global",
-    description: "用于展示课程项目、研究方向与英文申请素材的个人作品集页面。",
-    outputType: "Portfolio Website",
-    team: "Global Application Group",
-    tags: ["Portfolio", "CV", "Application"],
-    href: "#replace-with-case-link"
-  },
-  {
-    title: "Challenge Cup Project Prototype",
-    track: "Competition",
-    description: "面向学生学习效率提升的 AI 工具项目原型与路演材料。",
-    outputType: "Prototype / Pitch Deck",
-    team: "Competition Lab",
-    tags: ["Prototype", "Pitch", "Innovation"],
-    href: "#replace-with-case-link"
-  },
-  {
-    title: "Course Material Q&A Assistant",
+    title: "AI 课程资料问答助手",
     track: "Builder",
-    description: "基于课程资料检索与问答的 AI 学习助手 Demo。",
+    description: "把课程资料整理成可检索、可追问、可复习的学习助手 Demo，用于训练 RAG 和 Agent 项目落地。",
+    outputType: "AI Project Demo",
+    team: "AI Project Bootcamp",
+    tags: ["RAG", "Web Demo", "Course Tool"],
+    href: "#replace-with-case-link"
+  },
+  {
+    title: "AI 数模辅助工作流",
+    track: "Competition",
+    description: "围绕选题理解、模型选择、数据整理、论文结构和答辩表达，沉淀一套可复用的数模协作流程。",
+    outputType: "AI Agent Workflow",
+    team: "Skill Sprint",
+    tags: ["Math Modeling", "Workflow", "Competition"],
+    href: "#replace-with-case-link"
+  },
+  {
+    title: "市场调研 AI Brief",
+    track: "Research",
+    description: "用 AI 辅助完成行业扫描、用户问题整理、竞品拆解和项目机会判断，最后形成可读的 Brief。",
+    outputType: "Research / Market Brief",
+    team: "Intelligence Brief Group",
+    tags: ["Market Research", "Brief", "Opportunity"],
+    href: "#replace-with-case-link"
+  },
+  {
+    title: "Agent 工具落地 Demo",
+    track: "Builder",
+    description: "把 Codex、AI Coding Agent、GitHub 和项目管理工具串成一套小组协作 Demo。",
     outputType: "Web Demo / GitHub Project",
-    team: "AI Builder Studio",
-    tags: ["Web Demo", "RAG", "GitHub"],
+    team: "Builder Group",
+    tags: ["Agent", "GitHub", "MVP"],
+    href: "#replace-with-case-link"
+  },
+  {
+    title: "竞赛项目路演模板",
+    track: "Competition",
+    description: "围绕问题、方案、技术路线、用户验证和下一步迭代，整理一套适合学生项目的路演结构。",
+    outputType: "Presentation Deck",
+    team: "Competition Lab",
+    tags: ["Pitch", "Deck", "Review"],
+    href: "#replace-with-case-link"
+  },
+  {
+    title: "soWHAT Weekly Brief",
+    track: "Course Learning",
+    description: "每周把 AI 工具、前沿动态、竞赛机会和项目方向整理成学生能马上行动的信息差简报。",
+    outputType: "Learning Tool / Weekly Brief",
+    team: "Brand & Content Group",
+    tags: ["Frontier", "Agent Update", "Action"],
     href: "#replace-with-case-link"
   }
 ];

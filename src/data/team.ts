@@ -11,44 +11,44 @@ export const coreTeam: TeamMember[] = [
   {
     name: "徐子麒",
     role: "Founder & Director",
-    description: "soWHAT LAB 发起人，负责组织战略、品牌定位、项目体系与外部合作。",
-    focus: ["Human-AI Augmentation", "Student Productivity", "AI Course Learning"],
+    description: "soWHAT LAB 发起人，负责组织定位、训练营设计、品牌建设和项目体系搭建。",
+    focus: ["AI Project Building", "Student AI Community", "Human-AI Augmentation"],
     initials: "XZ",
     featured: true
   },
   {
     name: "Program Lead",
-    role: "AI Course Learning",
-    description: "负责课内学习增强营设计、课程工作流沉淀与学习反馈机制。",
-    focus: ["Learning Workflow", "Course Notes", "Review System"],
+    role: "Program Lead",
+    description: "负责 7 天 5 节课训练营排期、课程节奏、项目推进机制和 Demo Day 组织。",
+    focus: ["Curriculum", "Project Rhythm", "Demo Day"],
     initials: "PL"
   },
   {
-    name: "Research Lead",
-    role: "Research Sprint",
-    description: "负责科研训练、文献阅读、proposal 打磨与保研材料支持。",
-    focus: ["Literature Review", "Proposal", "Academic Narrative"],
-    initials: "RL"
-  },
-  {
-    name: "Builder Lead",
-    role: "AI Builder Studio",
-    description: "负责 AI 原生项目孵化、MVP 迭代、技术实践和 Demo Day。",
-    focus: ["AI Coding", "MVP", "Product Demo"],
-    initials: "BL"
+    name: "Community Lead",
+    role: "Community Lead",
+    description: "负责成员招募、社群氛围、组队匹配、日常同步和高质量伙伴连接。",
+    focus: ["Member Network", "Peer Matching", "Community"],
+    initials: "CL"
   },
   {
     name: "Brand & Content Lead",
-    role: "Storytelling",
-    description: "负责品牌表达、案例写作、公开内容和项目成果展示。",
-    focus: ["Brand", "Content", "Case Study"],
+    role: "Brand & Content Lead",
+    description: "负责品牌表达、信息差内容、成员案例写作和公开成果展示。",
+    focus: ["Brand", "Weekly Brief", "Case Study"],
     initials: "BC"
+  },
+  {
+    name: "Builder Lead",
+    role: "Builder Lead",
+    description: "负责 AI Agent 工具链、MVP 迭代、技术答疑和项目交付质量。",
+    focus: ["AI Agent", "MVP", "GitHub"],
+    initials: "BL"
   },
   {
     name: "Operations Lead",
     role: "Community Operations",
-    description: "负责成员招募、活动运营、项目排期和跨组协作。",
-    focus: ["Operations", "Community", "Project Rhythm"],
+    description: "负责活动运营、资料归档、项目评价表、合作沟通和复盘流程。",
+    focus: ["Operations", "Review Form", "Partners"],
     initials: "OL"
   }
 ];

@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { deflateSync, inflateSync } from "node:zlib";
 
-const root = "/Users/sunjason/anaconda_projects/soWHAT";
+const root = process.cwd();
 const mascotPath = `${root}/public/brand/sowhat_icon_cutout.png`;
 const outputDir = `${root}/public/generated`;
 
@@ -218,21 +218,26 @@ function sparkle(canvas, cx, cy, size, color) {
   circle(canvas, cx, cy, size / 4, color);
 }
 
-function card(canvas, x, y, w, h, accent = palette.yellow) {
-  roundedRect(canvas, x + 10, y + 12, w, h, 28, colorWithAlpha(palette.charcoal, 0.12));
-  roundedRect(canvas, x, y, w, h, 28, colorWithAlpha(palette.white, 0.94), colorWithAlpha(palette.charcoal, 0.95), 8);
-  circle(canvas, x + 42, y + 42, 15, accent, palette.charcoal, 5);
-  rect(canvas, x + 76, y + 31, w - 112, 10, colorWithAlpha(palette.charcoal, 0.88));
-  rect(canvas, x + 76, y + 55, w - 146, 8, colorWithAlpha(palette.orange, 0.72));
-  rect(canvas, x + 32, y + h - 42, w - 64, 8, colorWithAlpha(palette.charcoal, 0.18));
+function softShadow(canvas, x, y, w, h, r = 32) {
+  roundedRect(canvas, x + 16, y + 18, w, h, r, colorWithAlpha(palette.charcoal, 0.09));
+}
+
+function stickerCard(canvas, x, y, w, h, accent = palette.yellow, lines = 2) {
+  softShadow(canvas, x, y, w, h, 26);
+  roundedRect(canvas, x, y, w, h, 26, colorWithAlpha(palette.white, 0.96), palette.charcoal, 8);
+  circle(canvas, x + 38, y + 38, 14, accent, palette.charcoal, 5);
+  for (let i = 0; i < lines; i += 1) {
+    rect(canvas, x + 72, y + 28 + i * 26, w - 112 - i * 26, i === 0 ? 11 : 8, i === 0 ? colorWithAlpha(palette.charcoal, 0.9) : colorWithAlpha(palette.orange, 0.58));
+  }
+  rect(canvas, x + 32, y + h - 34, w - 64, 7, colorWithAlpha(palette.charcoal, 0.14));
 }
 
 function aiNodes(canvas, points, color = palette.orange) {
   for (let i = 1; i < points.length; i += 1) {
-    line(canvas, points[i - 1][0], points[i - 1][1], points[i][0], points[i][1], colorWithAlpha(color, 0.55), 5);
+    line(canvas, points[i - 1][0], points[i - 1][1], points[i][0], points[i][1], colorWithAlpha(color, 0.48), 5);
   }
   for (const [x, y] of points) {
-    circle(canvas, x, y, 18, colorWithAlpha(palette.white, 0.95), color, 6);
+    circle(canvas, x, y, 17, colorWithAlpha(palette.white, 0.95), color, 6);
   }
 }
 
@@ -249,25 +254,68 @@ function pasteImage(canvas, image, x, y, targetW, targetH, opacity = 1) {
   }
 }
 
-function laptop(canvas, x, y, scale = 1) {
+function laptop(canvas, x, y, scale = 1, accent = palette.mint) {
+  softShadow(canvas, x, y, 260 * scale, 170 * scale, 22 * scale);
   roundedRect(canvas, x, y, 260 * scale, 170 * scale, 22 * scale, colorWithAlpha(palette.white, 0.98), palette.charcoal, 8 * scale);
   roundedRect(canvas, x + 25 * scale, y + 24 * scale, 210 * scale, 112 * scale, 14 * scale, colorWithAlpha(palette.offwhite, 0.95), palette.charcoal, 5 * scale);
   aiNodes(canvas, [
     [x + 76 * scale, y + 79 * scale],
     [x + 126 * scale, y + 52 * scale],
     [x + 178 * scale, y + 88 * scale]
-  ], palette.mint);
+  ], accent);
   roundedRect(canvas, x - 24 * scale, y + 162 * scale, 308 * scale, 32 * scale, 16 * scale, palette.charcoal);
 }
 
+function notebook(canvas, x, y, scale = 1, accent = palette.yellow) {
+  softShadow(canvas, x, y, 260 * scale, 210 * scale, 28 * scale);
+  roundedRect(canvas, x, y, 260 * scale, 210 * scale, 28 * scale, colorWithAlpha(palette.cream, 0.98), palette.charcoal, 8 * scale);
+  rect(canvas, x + 40 * scale, y + 50 * scale, 150 * scale, 11 * scale, palette.charcoal);
+  rect(canvas, x + 40 * scale, y + 88 * scale, 190 * scale, 8 * scale, colorWithAlpha(palette.orange, 0.62));
+  rect(canvas, x + 40 * scale, y + 124 * scale, 135 * scale, 8 * scale, colorWithAlpha(palette.charcoal, 0.18));
+  circle(canvas, x + 220 * scale, y + 50 * scale, 18 * scale, accent, palette.charcoal, 5 * scale);
+}
+
+function magnifier(canvas, x, y, scale = 1) {
+  circle(canvas, x, y, 72 * scale, colorWithAlpha(palette.white, 0.88), palette.charcoal, 9 * scale);
+  line(canvas, x + 50 * scale, y + 50 * scale, x + 130 * scale, y + 130 * scale, palette.charcoal, 17 * scale);
+  circle(canvas, x - 18 * scale, y - 14 * scale, 12 * scale, palette.orange);
+}
+
+function globe(canvas, x, y, scale = 1) {
+  circle(canvas, x, y, 116 * scale, colorWithAlpha(palette.sky, 0.28), palette.charcoal, 9 * scale);
+  line(canvas, x - 112 * scale, y, x + 112 * scale, y, colorWithAlpha(palette.charcoal, 0.65), 5 * scale);
+  line(canvas, x, y - 112 * scale, x, y + 112 * scale, colorWithAlpha(palette.charcoal, 0.65), 5 * scale);
+  circle(canvas, x - 46 * scale, y - 34 * scale, 20 * scale, colorWithAlpha(palette.yellow, 0.88), palette.charcoal, 5 * scale);
+  circle(canvas, x + 52 * scale, y + 42 * scale, 18 * scale, colorWithAlpha(palette.orange, 0.82), palette.charcoal, 5 * scale);
+}
+
+function trophy(canvas, x, y, scale = 1) {
+  roundedRect(canvas, x - 70 * scale, y - 60 * scale, 140 * scale, 96 * scale, 28 * scale, palette.yellow, palette.charcoal, 9 * scale);
+  line(canvas, x - 104 * scale, y - 40 * scale, x - 70 * scale, y + 4 * scale, palette.charcoal, 12 * scale);
+  line(canvas, x + 104 * scale, y - 40 * scale, x + 70 * scale, y + 4 * scale, palette.charcoal, 12 * scale);
+  rect(canvas, x - 22 * scale, y + 36 * scale, 44 * scale, 64 * scale, palette.orange);
+  roundedRect(canvas, x - 82 * scale, y + 94 * scale, 164 * scale, 32 * scale, 16 * scale, palette.charcoal);
+}
+
+function codeWindow(canvas, x, y, scale = 1) {
+  softShadow(canvas, x, y, 330 * scale, 220 * scale, 28 * scale);
+  roundedRect(canvas, x, y, 330 * scale, 220 * scale, 28 * scale, colorWithAlpha(palette.charcoal, 0.96), palette.charcoal, 8 * scale);
+  circle(canvas, x + 38 * scale, y + 36 * scale, 10 * scale, palette.yellow);
+  circle(canvas, x + 68 * scale, y + 36 * scale, 10 * scale, palette.orange);
+  circle(canvas, x + 98 * scale, y + 36 * scale, 10 * scale, palette.mint);
+  rect(canvas, x + 42 * scale, y + 88 * scale, 178 * scale, 12 * scale, palette.yellow);
+  rect(canvas, x + 42 * scale, y + 126 * scale, 230 * scale, 12 * scale, palette.mint);
+  rect(canvas, x + 42 * scale, y + 164 * scale, 140 * scale, 12 * scale, palette.orange);
+}
+
 function drawBase(canvas, variant) {
-  sparkle(canvas, canvas.width * 0.12, canvas.height * 0.18, 34, colorWithAlpha(palette.yellow, 0.82));
-  sparkle(canvas, canvas.width * 0.87, canvas.height * 0.23, 28, colorWithAlpha(palette.orange, 0.78));
+  sparkle(canvas, canvas.width * 0.13, canvas.height * 0.18, 26, colorWithAlpha(palette.yellow, 0.72));
+  sparkle(canvas, canvas.width * 0.82, canvas.height * 0.2, 24, colorWithAlpha(palette.orange, 0.7));
   aiNodes(canvas, [
-    [canvas.width * 0.73, canvas.height * 0.17],
+    [canvas.width * 0.72, canvas.height * 0.18],
     [canvas.width * 0.78, canvas.height * 0.25],
-    [canvas.width * 0.84, canvas.height * 0.19]
-  ], variant);
+    [canvas.width * 0.85, canvas.height * 0.18]
+  ], colorWithAlpha(variant, 0.86));
 }
 
 const mascot = parsePNG(readFileSync(mascotPath));
@@ -279,92 +327,85 @@ function save(name, canvas) {
 function hero() {
   const canvas = createCanvas(1600, 1200);
   drawBase(canvas, palette.orange);
-  card(canvas, 105, 190, 310, 180, palette.yellow);
-  card(canvas, 1140, 205, 300, 172, palette.mint);
-  card(canvas, 1180, 710, 310, 178, palette.sky);
-  card(canvas, 155, 780, 330, 180, palette.orange);
-  laptop(canvas, 670, 680, 1.15);
-  pasteImage(canvas, mascot, 458, 220, 680, 456);
-  sparkle(canvas, 805, 175, 42, colorWithAlpha(palette.orange, 0.85));
+  stickerCard(canvas, 126, 270, 330, 188, palette.yellow, 2);
+  stickerCard(canvas, 1090, 240, 315, 178, palette.mint, 2);
+  stickerCard(canvas, 1120, 728, 330, 182, palette.orange, 2);
+  laptop(canvas, 650, 725, 1.12, palette.mint);
+  pasteImage(canvas, mascot, 428, 238, 740, 496);
+  sparkle(canvas, 805, 184, 38, colorWithAlpha(palette.orange, 0.82));
+  circle(canvas, 390, 760, 34, colorWithAlpha(palette.yellow, 0.82), palette.charcoal, 7);
+  globe(canvas, 1270, 585, 0.52);
   save("hero-mascot-lab.png", canvas);
 }
 
 function course() {
   const canvas = createCanvas(1200, 900);
   drawBase(canvas, palette.yellow);
-  roundedRect(canvas, 145, 560, 370, 235, 34, colorWithAlpha(palette.white, 0.96), palette.charcoal, 8);
-  rect(canvas, 205, 610, 250, 14, palette.charcoal);
-  rect(canvas, 205, 660, 170, 12, colorWithAlpha(palette.orange, 0.86));
-  card(canvas, 730, 145, 300, 190, palette.mint);
-  card(canvas, 780, 560, 275, 170, palette.yellow);
-  pasteImage(canvas, mascot, 310, 185, 520, 350);
+  notebook(canvas, 122, 500, 1.18, palette.yellow);
+  stickerCard(canvas, 770, 190, 280, 164, palette.mint, 2);
+  aiNodes(canvas, [[812, 614], [884, 560], [970, 626]], palette.mint);
+  pasteImage(canvas, mascot, 320, 220, 560, 376);
+  sparkle(canvas, 610, 190, 32, colorWithAlpha(palette.orange, 0.78));
   save("track-course-learning.png", canvas);
 }
 
 function research() {
   const canvas = createCanvas(1200, 900);
   drawBase(canvas, palette.mint);
-  card(canvas, 140, 155, 315, 190, palette.mint);
-  card(canvas, 770, 525, 310, 190, palette.orange);
-  circle(canvas, 790, 215, 74, colorWithAlpha(palette.white, 0.9), palette.charcoal, 9);
-  line(canvas, 838, 265, 920, 345, palette.charcoal, 16);
-  pasteImage(canvas, mascot, 350, 285, 500, 336);
-  line(canvas, 245, 650, 310, 590, palette.orange, 10);
-  line(canvas, 310, 590, 390, 630, palette.orange, 10);
-  line(canvas, 390, 630, 470, 535, palette.orange, 10);
+  stickerCard(canvas, 150, 230, 300, 178, palette.mint, 2);
+  stickerCard(canvas, 740, 556, 322, 182, palette.orange, 2);
+  magnifier(canvas, 820, 265, 0.92);
+  pasteImage(canvas, mascot, 340, 310, 520, 350);
+  line(canvas, 192, 654, 290, 594, palette.orange, 9);
+  line(canvas, 290, 594, 386, 634, palette.orange, 9);
+  line(canvas, 386, 634, 480, 528, palette.orange, 9);
   save("track-research.png", canvas);
 }
 
 function global() {
   const canvas = createCanvas(1200, 900);
   drawBase(canvas, palette.sky);
-  circle(canvas, 825, 265, 150, colorWithAlpha(palette.sky, 0.5), palette.charcoal, 9);
-  line(canvas, 675, 265, 975, 265, colorWithAlpha(palette.charcoal, 0.72), 5);
-  line(canvas, 825, 115, 825, 415, colorWithAlpha(palette.charcoal, 0.72), 5);
-  card(canvas, 120, 185, 320, 190, palette.orange);
-  card(canvas, 760, 575, 305, 175, palette.yellow);
-  line(canvas, 245, 615, 390, 530, palette.orange, 12);
-  line(canvas, 390, 530, 360, 615, palette.orange, 12);
-  pasteImage(canvas, mascot, 345, 310, 500, 336);
+  globe(canvas, 835, 260, 1.02);
+  stickerCard(canvas, 130, 235, 322, 182, palette.orange, 2);
+  stickerCard(canvas, 770, 610, 302, 166, palette.yellow, 2);
+  line(canvas, 214, 650, 388, 548, palette.orange, 12);
+  line(canvas, 388, 548, 352, 650, palette.orange, 12);
+  pasteImage(canvas, mascot, 345, 340, 520, 350);
   save("track-global.png", canvas);
 }
 
 function competition() {
   const canvas = createCanvas(1200, 900);
   drawBase(canvas, palette.orange);
-  roundedRect(canvas, 110, 180, 340, 250, 34, colorWithAlpha(palette.white, 0.95), palette.charcoal, 8);
-  rect(canvas, 165, 245, 230, 16, palette.charcoal);
-  rect(canvas, 165, 300, 180, 14, colorWithAlpha(palette.orange, 0.9));
-  circle(canvas, 920, 255, 80, colorWithAlpha(palette.yellow, 0.95), palette.charcoal, 9);
-  rect(canvas, 882, 325, 76, 82, palette.orange);
-  card(canvas, 725, 565, 320, 180, palette.mint);
-  pasteImage(canvas, mascot, 360, 325, 500, 336);
+  stickerCard(canvas, 120, 220, 344, 230, palette.orange, 3);
+  trophy(canvas, 910, 300, 0.92);
+  stickerCard(canvas, 765, 622, 300, 166, palette.mint, 2);
+  pasteImage(canvas, mascot, 350, 342, 520, 350);
+  sparkle(canvas, 570, 235, 34, colorWithAlpha(palette.yellow, 0.9));
   save("track-competition.png", canvas);
 }
 
 function builder() {
   const canvas = createCanvas(1200, 900);
   drawBase(canvas, palette.mint);
-  roundedRect(canvas, 125, 175, 380, 240, 34, colorWithAlpha(palette.charcoal, 0.94), palette.charcoal, 8);
-  rect(canvas, 180, 250, 215, 12, palette.yellow);
-  rect(canvas, 180, 300, 260, 12, palette.mint);
-  rect(canvas, 180, 350, 160, 12, palette.orange);
-  card(canvas, 780, 185, 280, 178, palette.sky);
-  card(canvas, 765, 565, 300, 180, palette.orange);
-  pasteImage(canvas, mascot, 345, 325, 500, 336);
+  codeWindow(canvas, 125, 215, 1.02);
+  stickerCard(canvas, 795, 210, 282, 168, palette.sky, 2);
+  aiNodes(canvas, [[800, 650], [890, 600], [988, 660]], palette.mint);
+  pasteImage(canvas, mascot, 350, 342, 520, 350);
+  circle(canvas, 980, 520, 38, colorWithAlpha(palette.yellow, 0.92), palette.charcoal, 7);
   save("track-builder.png", canvas);
 }
 
 function outcomes() {
   const canvas = createCanvas(1400, 1000);
   drawBase(canvas, palette.orange);
-  card(canvas, 90, 170, 340, 190, palette.yellow);
-  card(canvas, 910, 140, 330, 186, palette.mint);
-  card(canvas, 105, 645, 340, 190, palette.sky);
-  card(canvas, 880, 640, 350, 190, palette.orange);
-  card(canvas, 525, 740, 320, 170, palette.yellow);
-  pasteImage(canvas, mascot, 435, 305, 560, 376);
-  sparkle(canvas, 700, 220, 42, colorWithAlpha(palette.yellow, 0.9));
+  stickerCard(canvas, 98, 182, 350, 188, palette.yellow, 2);
+  stickerCard(canvas, 910, 160, 340, 186, palette.mint, 2);
+  stickerCard(canvas, 118, 658, 340, 184, palette.sky, 2);
+  stickerCard(canvas, 900, 648, 360, 190, palette.orange, 2);
+  laptop(canvas, 548, 740, 0.92, palette.mint);
+  pasteImage(canvas, mascot, 430, 318, 570, 383);
+  sparkle(canvas, 700, 225, 40, colorWithAlpha(palette.yellow, 0.88));
   save("outcomes-proof-of-work.png", canvas);
 }
 
